@@ -22,7 +22,7 @@ Plan: `~/.claude/plans/pasted-content-id-380e-you-ar-indexed-ocean-of-ab818dcc-6
 - v1 test set: 4-bit adapter 80.4% exact / 96.4% valid (97.8% after retries); merged bf16 → Q8_0 GGUF 83.2% / 97.6% (98.2%), so the merge export is at least as good as the adapter; step 6400 (1 epoch) 79.8% ≈ final.
 - Failures: unseen slot values copied wrong (`toml` → `tom`, `dotfiles.7z` → `site.7z`), invented ffmpeg output names, "back up" learned as `skyhold add` only, `rg -t python`.
 - Causes in the data: 13 phrasings left out a slot the command used (now an error in build_dataset.py); the add intent said "back up … (just stage it)"; small slot pools; file types only shown as rg/fd names.
-- Archived: `adapters-v1/`, `artifacts/v1-LvW-CLI-Copilot-2B-Q8_0.gguf`, `artifacts/v1/eval-*.json`, `logs/train-v1.log`.
+- Kept: `artifacts/v1/eval-*.json`, `logs/train-v1.log` (adapters and GGUF deleted 2026-12-10).
 
 ## v2 (started 2026-12-09 ~23:35)
 
@@ -42,7 +42,7 @@ Plan: `~/.claude/plans/pasted-content-id-380e-you-ar-indexed-ocean-of-ab818dcc-6
 
 - v2 fixed what the data fixes targeted (ffmpeg 96%, rg types, password variables) but lost intent mapping elsewhere (`rclone link`, `needle verify`, `rg -t f`): undertrained on the bigger data. Second epoch started ~00:55 from `adapters-v2e1/` (`--resume-adapter-file`, 7,505 iters, seed 1) into `adapters/`.
 - Export: the LoRA learned corrections for the 4-bit weights, so it belongs on them. `export.sh` now runs `mlx_lm fuse --dequantize` and `scripts/fused_to_hf.py`, which puts the fused 2-D weights into the original HF files (MLX stores RMSNorm as HF + 1 and transposes conv1d, so those stay from HF). That GGUF matches the adapter (81.0% vs 80.2%); the bf16 merge (`scripts/merge_lora.py`, kept for reference) scored 76.6%. On v1 the bf16 merge had beaten its adapter (83.2 vs 80.4), so "the LoRA learned 4-bit corrections" is a likely reason, not a proven one.
-- Archived: `adapters-v2e1/`, `artifacts/v2e1/` (evals + both GGUFs), `logs/train-v2e1.log`.
+- Kept: `artifacts/v2e1/` evals, `logs/train-v2e1.log` (adapters and GGUFs deleted 2026-12-10).
 
 ## Final: v2 after 2 epochs (2026-12-10 02:03), published
 
@@ -56,7 +56,7 @@ Plan: `~/.claude/plans/pasted-content-id-380e-you-ar-indexed-ocean-of-ab818dcc-6
 - transformers: the base config stops on `<|endoftext|>` only, so `fused_to_hf.py` writes a `generation_config.json` with `<|im_end|>` too.
 - Published 2026-12-10, all public, Apache-2.0: GitHub Gitguy268/cli-copilot (CI green); HF Lucasgitguy-co/LvW-CLI-Copilot-2B (bf16 + `adapter/`), -GGUF, dataset cli-copilot-commands. Checked after upload: transformers snippet from the Hub, `llama-server -hf …:Q8_0`, `load_dataset` (7505/395/500), HF sha256 = SHA256SUMS.
 - LvW-harness PR #10 (branch `nl2cmd`, not merged): real `lvw model pull` + `lvw cmd` against the published GGUF, including the yes-path in a pseudo-terminal; 110/110 tests.
-- Local only (not in git): `adapters/` (final), `adapters-v1/`, `adapters-v2e1/`, `artifacts/v1*`, `artifacts/v2e1/`, `models/` (base, 4-bit, fused export, `lvw-home/` test pull).
+- Local only (not in git): `adapters/` (final), `artifacts/v1/` and `artifacts/v2e1/` (eval JSONs only), `models/` (base, 4-bit, fused export). The v1 and v2-epoch-1 adapters and GGUFs and the `lvw-home/` test pull were deleted on 2026-12-10 at the user's request.
 
 ## Next
 
