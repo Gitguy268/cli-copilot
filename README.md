@@ -34,7 +34,7 @@ It knows [skyhold](https://github.com/Gitguy268/skyhold), [needle](https://githu
 
 ## Use it
 
-With [LvW-harness](https://github.com/Gitguy268/LvW-harness), which checks every answer and asks before running:
+With [LvW-harness](https://github.com/Gitguy268/LvW-harness), which checks every answer and asks before running (`lvw cmd` is in [PR #10](https://github.com/Gitguy268/LvW-harness/pull/10) until it's merged):
 
 ```sh
 lvw model pull hf:Lucasgitguy-co/LvW-CLI-Copilot-2B-GGUF:Q8_0
