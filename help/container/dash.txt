@@ -1,0 +1,11 @@
+OVERVIEW: Full-screen terminal dashboard for containers, images, machines,
+volumes and networks
+
+USAGE: container dash [--debug] [--interval <interval>]
+
+OPTIONS:
+  --debug                 Enable debug output [environment: CONTAINER_DEBUG]
+  --interval <interval>   Seconds between refreshes (default: 2.0)
+  --version               Show the version.
+  -h, --help              Show help information.
+

@@ -1,0 +1,10 @@
+Upload staged files to every remote
+
+Usage:
+  skyhold push [flags]
+
+Flags:
+  -h, --help   help for push
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

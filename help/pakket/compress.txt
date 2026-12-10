@@ -1,0 +1,28 @@
+Usage: pakket compress [options] <files or folders...>
+
+  -f, --format NAME      7z, zip, tar, tar.gz, tar.bz2, tar.xz, tar.zst, tar.br, tar.lz4,
+                         tar.lz, gz, bz2, xz, zst, br, lz4, lz, lzma, dmg, iso, wim, aar,
+                         lrz, age (default from config: 7z)
+  -l, --level 0-9        0 stores only, 9 is maximum compression (default 5)
+  -p, --password PASS    encrypt (7z, zip, dmg, age); also read from $PAKKET_PASSWORD
+  -P, --ask-password     prompt for the password twice
+      --show-names       7z: do not encrypt file names
+      --zip-legacy       zip: ZipCrypto instead of AES-256 (opens everywhere, weak)
+      --no-solid         7z: non-solid archive (faster to update, larger)
+      --keep-mac         keep .DS_Store, ._ files and __MACOSX
+  -x, --exclude GLOB     skip names matching GLOB (repeatable)
+  -s, --separate         one archive per input
+      --delete           move the originals to the Trash afterwards
+      --split SIZE       volumes of SIZE (e.g. 100m, 700m, 4.7g, 4095m)
+  -o, --output PATH      archive path (single archive only)
+  -d, --dest DIR         folder for the archive (default: next to the input)
+  -n, --name NAME        archive name without extension
+      --volume-name NAME dmg / iso volume name
+      --checksum KIND    also write an md5 or sha256 file
+      --export-password  write the password to <archive>.txt
+      --keychain         save the password in the macOS Keychain
+  -r, --recipient KEY    age: public key or file of keys, instead of a passphrase (repeatable)
+      --overwrite        replace an existing archive instead of naming it "x 2"
+      --threads N        7-Zip threads (default: all cores)
+      --notify           show a notification when done
+  -q, --quiet            no progress output

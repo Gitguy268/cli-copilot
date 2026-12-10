@@ -1,0 +1,11 @@
+Show remotes and staged files
+
+Usage:
+  skyhold status [flags]
+
+Flags:
+  -h, --help   help for status
+      --json   print JSON
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

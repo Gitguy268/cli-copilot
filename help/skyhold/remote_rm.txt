@@ -1,0 +1,10 @@
+Forget a remote (files already uploaded stay there)
+
+Usage:
+  skyhold remote rm <name> [flags]
+
+Flags:
+  -h, --help   help for rm
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

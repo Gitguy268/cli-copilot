@@ -1,0 +1,17 @@
+OVERVIEW: Log in to a registry
+
+USAGE: container registry login [--scheme <scheme>] [--password-stdin] [--username <username>] [--debug] <server>
+
+ARGUMENTS:
+  <server>                Registry server name
+
+OPTIONS:
+  --scheme <scheme>       Scheme to use when connecting to the container
+                          registry. One of (http, https) (default: https)
+  --password-stdin        Take the password from stdin
+  -u, --username <username>
+                          Registry user name
+  --debug                 Enable debug output [environment: CONTAINER_DEBUG]
+  --version               Show the version.
+  -h, --help              Show help information.
+

@@ -1,0 +1,37 @@
+Serve a remote over a given protocol. Requires the use of a
+subcommand to specify the protocol, e.g.
+
+```console
+rclone serve http remote:
+```
+
+When the "--metadata" flag is enabled, the following metadata fields will be provided as headers:
+- "content-disposition"
+- "cache-control" 
+- "content-language"
+- "content-encoding"
+Note: The availability of these fields depends on whether the remote supports metadata.
+
+Each subcommand has its own options which you can see in their help.
+
+Usage:
+  rclone serve <protocol> [opts] <remote> [flags]
+  rclone serve [command]
+
+Available commands:
+  dlna        Serve remote:path over DLNA
+  docker      Serve any remote on docker's volume plugin API.
+  ftp         Serve remote:path over FTP.
+  http        Serve the remote over HTTP.
+  nfs         Serve the remote as an NFS mount
+  restic      Serve the remote for restic's REST API.
+  s3          Serve remote:path over s3.
+  sftp        Serve the remote over SFTP.
+  webdav      Serve remote:path over WebDAV.
+
+Flags:
+  -h, --help   help for serve
+
+Use "rclone [command] --help" for more information about a command.
+Use "rclone help flags" for to see the global flags.
+Use "rclone help backends" for a list of supported services.

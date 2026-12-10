@@ -1,0 +1,12 @@
+OVERVIEW: Log out from a registry
+
+USAGE: container registry logout [--debug] <registry>
+
+ARGUMENTS:
+  <registry>              Registry server name
+
+OPTIONS:
+  --debug                 Enable debug output [environment: CONTAINER_DEBUG]
+  --version               Show the version.
+  -h, --help              Show help information.
+

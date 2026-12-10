@@ -1,0 +1,14 @@
+OVERVIEW: Export a container's filesystem as a tar archive
+
+USAGE: container export [--debug] [--output <output>] <id>
+
+ARGUMENTS:
+  <id>                    container ID
+
+OPTIONS:
+  --debug                 Enable debug output [environment: CONTAINER_DEBUG]
+  -o, --output <output>   Pathname for the saved container filesystem (defaults
+                          to stdout)
+  --version               Show the version.
+  -h, --help              Show help information.
+

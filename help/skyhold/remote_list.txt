@@ -1,0 +1,10 @@
+List remotes
+
+Usage:
+  skyhold remote list [flags]
+
+Flags:
+  -h, --help   help for list
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

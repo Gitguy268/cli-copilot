@@ -1,0 +1,13 @@
+Copy everything from a remote to a folder, without local state (new machine)
+
+Usage:
+  skyhold recover --remote <rclone remote> --to <folder> [flags]
+
+Flags:
+  -h, --help            help for recover
+      --no-encryption   the backup was made without a cloud key
+      --remote string   rclone remote the backup is on
+      --to string       local folder to copy into
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

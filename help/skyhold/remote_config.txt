@@ -1,0 +1,10 @@
+Run rclone's interactive setup to create a named remote in rclone.conf
+
+Usage:
+  skyhold remote config [flags]
+
+Flags:
+  -h, --help   help for config
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

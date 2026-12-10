@@ -1,0 +1,1 @@
+Usage: pakket test [-p PASS | -P] <archives...>

@@ -1,0 +1,10 @@
+Copy files into the encrypted vault
+
+Usage:
+  skyhold add <file or folder>... [flags]
+
+Flags:
+  -h, --help   help for add
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

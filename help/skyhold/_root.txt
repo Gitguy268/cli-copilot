@@ -1,0 +1,34 @@
+Skyhold copies files into an encrypted local vault, uploads them to one or
+more rclone remotes (S3, B2, Drive, OneDrive, Dropbox, WebDAV, SFTP and about 60 more),
+and, once every file is verified in the cloud and you enter your password,
+deletes the vault and the original files. The cloud copies stay.
+
+Run without a command to open the terminal UI.
+
+Usage:
+  skyhold [flags]
+  skyhold [command]
+
+Available Commands:
+  add         Copy files into the encrypted vault
+  cloud-key   Show the cloud key again
+  completion  Generate the autocompletion script for the specified shell
+  forget      Drop staged files from the vault (originals and cloud copies stay)
+  help        Help about any command
+  init        Set the release password (and create the cloud key)
+  passwd      Change the release password
+  push        Upload staged files to every remote
+  recover     Copy everything from a remote to a folder, without local state (new machine)
+  release     Verify the cloud copies, then delete the vault and the originals
+  remote      Manage cloud remotes
+  restore     Download files back (all released files when none are given)
+  serve       Start the web UI on this computer
+  status      Show remotes and staged files
+  verify      Check that every staged file is complete and correct in the cloud
+
+Flags:
+  -h, --help             help for skyhold
+      --password-stdin   read passwords from stdin, one per line
+  -v, --version          version for skyhold
+
+Use "skyhold [command] --help" for more information about a command.

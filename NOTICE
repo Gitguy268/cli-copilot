@@ -1,0 +1,22 @@
+cli-copilot
+Copyright 2026 Lucas Van De Weerd
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Base model
+  The published model is a fine-tune of Qwen3.5-2B by the Qwen team (Alibaba Cloud),
+  https://huggingface.co/Qwen/Qwen3.5-2B, Apache License 2.0, Copyright 2026 Alibaba Cloud.
+
+Help text in help/
+  Output of each tool's --help, kept as the source for schemas.json. The text belongs to
+  each tool's authors: skyhold, needle, textarea-cli and pakket (Lucas Van De Weerd, MIT),
+  container (Apple Inc. and contributors, Apache-2.0), rclone (MIT), fd (MIT/Apache-2.0),
+  ripgrep (MIT/Unlicense), git (GPL-2.0), bsdtar/libarchive (BSD-2-Clause) and FFmpeg
+  (LGPL-2.1+/GPL). Only flag names and their arity are used; no code from these projects
+  is included. Home paths and user names in default values were replaced.
+
+Tools used, not included
+  mlx-lm (MIT) for training and llama.cpp (MIT) for the GGUF conversion.
+
+The dataset in data/ is synthetic: written from templates in intents.py, no third-party
+text. This project is not affiliated with any of the projects named above.

@@ -1,0 +1,1 @@
+Usage: pakket list [--json] [-p PASS | -P] [-e ENCODING] <archive>

@@ -1,0 +1,10 @@
+Show the cloud key again
+
+Usage:
+  skyhold cloud-key [flags]
+
+Flags:
+  -h, --help   help for cloud-key
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

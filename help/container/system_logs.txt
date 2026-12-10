@@ -1,0 +1,13 @@
+OVERVIEW: Fetch system logs for `container` services
+
+USAGE: container system logs [--follow] [--last <last>] [--debug]
+
+OPTIONS:
+  -f, --follow            Follow log output
+  --last <last>           Fetch logs starting from the specified time period
+                          (minus the current time); supported formats:
+                          <number>[m|h|d] (defaults to seconds) (default: 5m)
+  --debug                 Enable debug output [environment: CONTAINER_DEBUG]
+  --version               Show the version.
+  -h, --help              Show help information.
+

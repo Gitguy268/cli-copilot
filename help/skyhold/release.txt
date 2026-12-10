@@ -1,0 +1,13 @@
+Shows every file that will be deleted, asks for the release password, checks
+every file in the cloud again and refuses unless all of them are there. Then it
+destroys the vault key, deletes the vault and deletes the original files. An
+original that changed since it was added is kept.
+
+Usage:
+  skyhold release [flags]
+
+Flags:
+  -h, --help   help for release
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

@@ -1,0 +1,10 @@
+Change the release password
+
+Usage:
+  skyhold passwd [flags]
+
+Flags:
+  -h, --help   help for passwd
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

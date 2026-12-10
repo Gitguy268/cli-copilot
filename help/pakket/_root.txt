@@ -1,0 +1,17 @@
+pakket 0.1.0: compress, extract and encrypt archives in the terminal
+
+Usage:
+  pakket                          open the interactive file browser
+  pakket <files...>               extract archives, compress anything else (default format)
+  pakket compress [options] <files...>    alias: c, a
+  pakket extract  [options] <archives...> alias: x, e
+  pakket list     [--json] <archive>      alias: l, ls
+  pakket test     <archives...>           alias: t
+  pakket encrypt  [options] <files...>    age encryption with a passphrase or keys
+  pakket decrypt  [options] <files.age...>
+  pakket formats                          what can be created and extracted here
+  pakket config   [get <key> | set <key> <value> | reset | path]
+  pakket keychain save|delete <archive>   store a password for an archive
+  pakket version
+
+Run "pakket <command> -h" for the options of a command.

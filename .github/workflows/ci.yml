@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Validator self-test
+        run: python validate.py --self-test
+
+      - name: schemas.json is rebuilt from the help captures unchanged
+        run: python scripts/make_schemas.py && git diff --exit-code schemas.json
+
+      - name: Dataset build is deterministic and matches the committed data
+        run: python build_dataset.py && git diff --exit-code data/

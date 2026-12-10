@@ -1,0 +1,33 @@
+name: Wrong or invalid command
+description: The model or the validator got a command wrong
+labels: [bug]
+body:
+  - type: input
+    id: request
+    attributes:
+      label: Request
+      description: What you asked for, word for word.
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: Command you got
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Command you expected
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [GGUF (llama.cpp / LvW-harness), MLX adapter, validate.py, validate.ts in LvW-harness]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Tool versions if a flag is new or gone. Leave out paths, remotes and passwords you don't want public.

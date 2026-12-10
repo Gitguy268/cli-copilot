@@ -1,0 +1,11 @@
+name: New tool or intent
+description: Ask for a tool, subcommand or kind of request the model should learn
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it learn
+      description: The tool and a few requests with the exact command each should give.
+    validations:
+      required: true

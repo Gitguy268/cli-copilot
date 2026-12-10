@@ -1,0 +1,12 @@
+Download files back (all released files when none are given)
+
+Usage:
+  skyhold restore [file or folder]... [flags]
+
+Flags:
+  -h, --help        help for restore
+      --overwrite   replace files that already exist
+      --to string   restore under this folder instead of the original paths
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

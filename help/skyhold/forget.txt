@@ -1,0 +1,10 @@
+Drop staged files from the vault (originals and cloud copies stay)
+
+Usage:
+  skyhold forget <file or folder>... [flags]
+
+Flags:
+  -h, --help   help for forget
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

@@ -1,0 +1,18 @@
+Usage: pakket extract [options] <archives...>
+
+  -d, --dest DIR         where to extract (default: next to the archive)
+      --folder MODE      smart: a folder only when the archive has several items
+                         always: always a folder; never: straight into DEST (default smart)
+  -p, --password PASS    password; also read from $PAKKET_PASSWORD
+  -P, --ask-password     prompt for the password
+      --no-keychain      do not look up a stored password
+      --delete           move the archive (and its volumes) to the Trash afterwards
+      --no-quarantine    do not copy the download quarantine flag to the contents
+  -e, --encoding NAME    file name encoding of old zips: auto, cp437, shift_jis, gbk,
+                         big5, euc-kr, cp866, windows-1251 ... (default auto)
+      --overwrite MODE   rename (default), overwrite or skip existing items
+      --ignore-gz-name   use the archive name, not the name stored inside a .gz
+      --no-nested        leave a .tar found inside a 7z, lrz or age file packed
+  -i, --identity FILE    age identity (private key) file (repeatable)
+      --notify           show a notification when done
+  -q, --quiet            no progress output

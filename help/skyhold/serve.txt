@@ -1,0 +1,14 @@
+Start the web UI. Open the printed URL: it carries a token that every
+request needs. Set SKYHOLD_TOKEN to use a fixed token instead of a new one
+on every start.
+
+Usage:
+  skyhold serve [flags]
+
+Flags:
+      --addr string   address to listen on (default "127.0.0.1:7480")
+  -h, --help          help for serve
+      --open          open the web UI in the browser
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

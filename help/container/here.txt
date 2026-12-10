@@ -1,0 +1,26 @@
+OVERVIEW: Run a container in a VM that lives inside this terminal
+
+The VM runs inside this process: `container system start` is not needed, and
+closing the terminal stops the VM and removes it. Images are kept in their own
+store under <app-root>/here, apart from the API server's store.
+
+USAGE: container here [--debug] [--cpus <cpus>] [--memory <memory>] [--env <env> ...] [--volume <volume> ...] [--workdir <workdir>] [--name <name>] [--entrypoint <cmd>] <image> [<arguments> ...]
+
+ARGUMENTS:
+  <image>                 Image to run
+  <arguments>             Command to run in the container
+
+OPTIONS:
+  --debug                 Enable debug output [environment: CONTAINER_DEBUG]
+  -c, --cpus <cpus>       Number of CPUs to allocate to the container
+  -m, --memory <memory>   Amount of memory (1MiByte granularity), with optional
+                          K, M, G, T, or P suffix
+  -e, --env <env>         Set an environment variable (format: key=value)
+  -v, --volume <volume>   Bind mount a host directory (format:
+                          host-path:container-path[:ro])
+  -w, --workdir <workdir> Set the initial working directory inside the container
+  --name <name>           Name for the VM (default: here-<random>)
+  --entrypoint <cmd>      Override the entrypoint of the image
+  --version               Show the version.
+  -h, --help              Show help information.
+

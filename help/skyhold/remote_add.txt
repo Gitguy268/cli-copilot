@@ -1,0 +1,13 @@
+Add a remote. The second argument is anything rclone accepts:
+a remote from your rclone.conf (b2:bucket/path), or a connection string
+(:sftp,host=nas.local,user=me:backups). The string is stored in the OS
+keychain, because it can contain credentials.
+
+Usage:
+  skyhold remote add <name> <rclone remote> [flags]
+
+Flags:
+  -h, --help   help for add
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

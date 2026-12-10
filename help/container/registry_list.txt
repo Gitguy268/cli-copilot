@@ -1,0 +1,12 @@
+OVERVIEW: List image registry logins
+
+USAGE: container registry list [--debug] [--format <format>] [--quiet]
+
+OPTIONS:
+  --debug                 Enable debug output [environment: CONTAINER_DEBUG]
+  --format <format>       Format of the output (values: json, table, yaml,
+                          toml; default: table)
+  -q, --quiet             Only output the registry hostname
+  --version               Show the version.
+  -h, --help              Show help information.
+

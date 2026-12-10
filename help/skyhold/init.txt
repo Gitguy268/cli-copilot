@@ -1,0 +1,11 @@
+Set the release password (and create the cloud key)
+
+Usage:
+  skyhold init [flags]
+
+Flags:
+      --encrypt-cloud   encrypt names and contents in the cloud with a cloud key (default true)
+  -h, --help            help for init
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

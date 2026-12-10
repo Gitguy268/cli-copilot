@@ -1,0 +1,10 @@
+Check that every staged file is complete and correct in the cloud
+
+Usage:
+  skyhold verify [flags]
+
+Flags:
+  -h, --help   help for verify
+
+Global Flags:
+      --password-stdin   read passwords from stdin, one per line

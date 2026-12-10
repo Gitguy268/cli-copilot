@@ -1,0 +1,11 @@
+# weights and runs: published on Hugging Face, never in git
+models/
+adapters*/
+artifacts/*.gguf
+logs/
+__pycache__/
+.venv/
+._*
+.DS_Store
+artifacts/v1/
+artifacts/v2e1/
