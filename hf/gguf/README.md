@@ -93,13 +93,14 @@ Categories: single commands, pipelines (`fd | xargs rg`, `needle --json | jq`, `
 
 ## Conversion
 
-`mlx_lm fuse --dequantize` puts the LoRA on the dequantized 4-bit weights it was trained against; those weights go back into the original Hugging Face layout and llama.cpp's `convert_hf_to_gguf.py --no-mtp --outtype q8_0` writes the GGUF. Tested with llama.cpp build 12977 (Homebrew). Adding the LoRA to the bf16 original instead scored 3.6 points lower, because the adapter learned corrections for the 4-bit weights.
+`mlx_lm fuse --dequantize` puts the LoRA on the dequantized 4-bit weights it was trained against; those weights go back into the original Hugging Face layout and llama.cpp's `convert_hf_to_gguf.py --no-mtp --outtype q8_0` writes the GGUF. Tested with llama.cpp build 12977 (Homebrew). After one epoch this route scored 81.0% exact against 76.6% for adding the LoRA to the bf16 original. My guess is that the adapter learned corrections for the 4-bit weights, but the bf16 route did beat its adapter once, on the first run, so that isn't proven.
 
 ## Limits
 
 - Search words and names the model hasn't seen still go wrong sometimes, mostly in rg and fd (57% and 72% exact): `unwrap` shortened to `un`, `toml` to `tom`, or the search word dropped. Read the command before you run it.
 - skyhold is the weakest tool for valid flags (82% first try, 90% after retries). It invents flags like `skyhold init --name` for subcommands with few training rows.
 - "back up … and verify it" gives `skyhold add … && skyhold verify` without the `push`.
+- The validator accepts any first word after `pakket`, because pakket's root command takes file arguments. An invented pakket subcommand (`pakket release.tar.gz && pakket add …`) can pass as checked.
 - The validator checks names, not meaning. `text export -f markdown` passes even though the format is `md`, and a wrong but real flag passes too.
 - Only the flags in `schemas.json` in the GitHub repo count. ffmpeg, git and rclone have a curated common subset, so a real flag outside it is rejected.
 - The container schema comes from a debug build of my fork. The help capture script has only been run on macOS.

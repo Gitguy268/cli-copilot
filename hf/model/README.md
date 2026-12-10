@@ -12,7 +12,7 @@ tags: [shell, cli, command-generation, nl2bash, qlora, mlx]
 
 Qwen3.5-2B fine-tuned to turn a plain English or Dutch request into one exact shell command for my terminal tools ([skyhold](https://github.com/Gitguy268/skyhold), [needle](https://github.com/Gitguy268/needle), [container](https://github.com/Gitguy268/container), [textarea-cli](https://github.com/Gitguy268/textarea-cli), [pakket](https://github.com/Gitguy268/pakket)) and rclone, ffmpeg, git, tar, fd and rg.
 
-This repo holds the full model (bf16 safetensors, same layout as the base) and the LoRA adapter in `adapter/` (MLX format, trained on the 4-bit MLX conversion of the base). The Q8_0 GGUF is in [LvW-CLI-Copilot-2B-GGUF](https://huggingface.co/Lucasgitguy-co/LvW-CLI-Copilot-2B-GGUF). Code, validator and data builder: [Gitguy268/cli-copilot](https://github.com/Gitguy268/cli-copilot).
+This repo holds the full model (bf16 safetensors, same layout as the base; its linear and embedding weights are the dequantized 4-bit base plus the LoRA, because the adapter was trained on the 4-bit model) and the LoRA adapter in `adapter/` (MLX format, trained on the 4-bit MLX conversion of the base). The Q8_0 GGUF is in [LvW-CLI-Copilot-2B-GGUF](https://huggingface.co/Lucasgitguy-co/LvW-CLI-Copilot-2B-GGUF). Code, validator and data builder: [Gitguy268/cli-copilot](https://github.com/Gitguy268/cli-copilot).
 
 Real answers from the published Q8_0 GGUF (greedy, first try):
 
@@ -127,6 +127,7 @@ The first run (v1) scored well but copied unseen names wrongly (`toml` became `t
 - Search words and names the model hasn't seen still go wrong sometimes, mostly in rg and fd (57% and 72% exact): `unwrap` shortened to `un`, `toml` to `tom`, or the search word dropped. Read the command before you run it.
 - skyhold is the weakest tool for valid flags (82% first try, 90% after retries). It invents flags like `skyhold init --name` for subcommands with few training rows.
 - "back up … and verify it" gives `skyhold add … && skyhold verify` without the `push`.
+- The validator accepts any first word after `pakket`, because pakket's root command takes file arguments. An invented pakket subcommand (`pakket release.tar.gz && pakket add …`) can pass as checked.
 - The validator checks names, not meaning. `text export -f markdown` passes even though the format is `md`, and a wrong but real flag passes too.
 - Only the flags in `schemas.json` in the GitHub repo count. ffmpeg, git and rclone have a curated common subset, so a real flag outside it is rejected.
 - The container schema comes from a debug build of my fork. The help capture script has only been run on macOS.

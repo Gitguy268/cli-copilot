@@ -152,6 +152,7 @@ python eval.py gguf --name gguf-q8_0
 - Search words and names the model hasn't seen still go wrong sometimes, mostly in rg and fd (57% and 72% exact): `unwrap` shortened to `un`, `toml` to `tom`, or the search word dropped. Read the command before you run it.
 - skyhold is the weakest tool for valid flags (82% first try, 90% after retries). It invents flags like `skyhold init --name` for subcommands with few training rows.
 - "back up … and verify it" gives `skyhold add … && skyhold verify` without the `push`.
+- The validator accepts any first word after `pakket`, because pakket's root command takes file arguments. An invented pakket subcommand (`pakket release.tar.gz && pakket add …`) can pass as checked.
 - The validator checks names, not meaning. `text export -f markdown` passes even though the format is `md`, and a wrong but real flag passes too.
 - Only the flags in `schemas.json` count. ffmpeg, git and rclone have a curated common subset, so a real flag outside it is rejected.
 - The container schema comes from a debug build of my fork. `scripts/capture_help.sh` has only been run on macOS.

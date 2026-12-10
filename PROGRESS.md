@@ -41,7 +41,7 @@ Plan: `~/.claude/plans/pasted-content-id-380e-you-ar-indexed-ocean-of-ab818dcc-6
 | v2 epoch 1, fused GGUF | 81.0% | 81.8% | 93.4% | 96.6% | 98.8% |
 
 - v2 fixed what the data fixes targeted (ffmpeg 96%, rg types, password variables) but lost intent mapping elsewhere (`rclone link`, `needle verify`, `rg -t f`): undertrained on the bigger data. Second epoch started ~00:55 from `adapters-v2e1/` (`--resume-adapter-file`, 7,505 iters, seed 1) into `adapters/`.
-- Export: the LoRA learned corrections for the 4-bit weights, so it belongs on them. `export.sh` now runs `mlx_lm fuse --dequantize` and `scripts/fused_to_hf.py`, which puts the fused 2-D weights into the original HF files (MLX stores RMSNorm as HF + 1 and transposes conv1d, so those stay from HF). That GGUF matches the adapter; the bf16 merge (`scripts/merge_lora.py`, kept for reference) was 3.6 points lower.
+- Export: the LoRA learned corrections for the 4-bit weights, so it belongs on them. `export.sh` now runs `mlx_lm fuse --dequantize` and `scripts/fused_to_hf.py`, which puts the fused 2-D weights into the original HF files (MLX stores RMSNorm as HF + 1 and transposes conv1d, so those stay from HF). That GGUF matches the adapter (81.0% vs 80.2%); the bf16 merge (`scripts/merge_lora.py`, kept for reference) scored 76.6%. On v1 the bf16 merge had beaten its adapter (83.2 vs 80.4), so "the LoRA learned 4-bit corrections" is a likely reason, not a proven one.
 - Archived: `adapters-v2e1/`, `artifacts/v2e1/` (evals + both GGUFs), `logs/train-v2e1.log`.
 
 ## Final: v2 after 2 epochs (2026-12-10 02:03), published
