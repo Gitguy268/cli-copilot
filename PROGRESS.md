@@ -44,10 +44,20 @@ Plan: `~/.claude/plans/pasted-content-id-380e-you-ar-indexed-ocean-of-ab818dcc-6
 - Export: the LoRA learned corrections for the 4-bit weights, so it belongs on them. `export.sh` now runs `mlx_lm fuse --dequantize` and `scripts/fused_to_hf.py`, which puts the fused 2-D weights into the original HF files (MLX stores RMSNorm as HF + 1 and transposes conv1d, so those stay from HF). That GGUF matches the adapter; the bf16 merge (`scripts/merge_lora.py`, kept for reference) was 3.6 points lower.
 - Archived: `adapters-v2e1/`, `artifacts/v2e1/` (evals + both GGUFs), `logs/train-v2e1.log`.
 
+## Final: v2 after 2 epochs (2026-12-10 02:03), published
+
+| model (v2 test set) | exact | normalized | binary | valid | valid after retries |
+|---|---|---|---|---|---|
+| v2 2 epochs, MLX adapter | 84.0% | 84.4% | 97.0% | 96.2% | 98.4% |
+| v2 2 epochs, fused Q8_0 GGUF (published) | 84.2% | 84.4% | 96.8% | 96.2% | 98.8% |
+
+- Val loss 0.014. GGUF 2,012,010,144 bytes, sha256 `27e61bdbf08fa678c4edd82a9276a5a90ed5e31570555370ea0b62ab4820d749`.
+- Weakest: rg 57% / fd 72% exact (held-out search words shortened or dropped), skyhold 82% valid first try. v1 had higher raw validity (97.6%) but lower exact match.
+- transformers: the base config stops on `<|endoftext|>` only, so `fused_to_hf.py` writes a `generation_config.json` with `<|im_end|>` too.
+- Published 2026-12-10, all public, Apache-2.0: GitHub Gitguy268/cli-copilot (CI green); HF Lucasgitguy-co/LvW-CLI-Copilot-2B (bf16 + `adapter/`), -GGUF, dataset cli-copilot-commands. Checked after upload: transformers snippet from the Hub, `llama-server -hf …:Q8_0`, `load_dataset` (7505/395/500), HF sha256 = SHA256SUMS.
+- LvW-harness PR #10 (branch `nl2cmd`, not merged): real `lvw model pull` + `lvw cmd` against the published GGUF, including the yes-path in a pseudo-terminal; 110/110 tests.
+- Local only (not in git): `adapters/` (final), `adapters-v1/`, `adapters-v2e1/`, `artifacts/v1*`, `artifacts/v2e1/`, `models/` (base, 4-bit, fused export, `lvw-home/` test pull).
+
 ## Next
 
-1. When `logs/train.log` ends with `TRAIN-END` (epoch 2): score `adapters/`.
-2. `./export.sh` (fused route), then `llama-server -m artifacts/LvW-CLI-Copilot-2B-Q8_0.gguf --port 7891 --jinja` and `python eval.py gguf --name gguf-q8_0`.
-3. README with the scores, publish GitHub + HF, harness PR, real `lvw cmd` run.
-
-Resume training after a crash: run `./train.sh train` again; it picks up the newest `adapters/NNNNNNN_adapters.safetensors`.
+Nothing required. Ideas for a v3: more rg/fd search-word phrasings, more rows for the rarer skyhold subcommands, a "back up … and verify it" intent (`add && push && verify`).
